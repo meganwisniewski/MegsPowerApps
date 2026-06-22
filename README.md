@@ -22,17 +22,23 @@ work computer where you sign in to each connector.
 
 ## Quick start
 
+**The fastest path: a ready-built app file is already provided.** You do not
+have to run any CLI to get going.
+
+1. Take **`MegsWorkDashboard.msapp`** (delivered to you / in `out/`).
+2. Go to <https://make.powerapps.com> → **Apps → Import canvas app** → upload it.
+3. Open it → **Data → Add data** → sign in to each connector.
+4. Replace `App.OnStart` with the formulas in
+   [`docs/06-after-import-formulas.md`](docs/06-after-import-formulas.md),
+   then **Save & Publish**. Your work shows up live.
+
+### Rebuild from source (optional)
+The `src/` folder is the version-controlled source and packs cleanly with
+**pac CLI 2.8.x**:
+
 ```bash
-# 1. Install the Power Platform CLI on your WORK computer (one time)
-#    See docs/01-prerequisites.md
-
-# 2. Pack the source in this repo into an importable .msapp
-pac canvas pack --sources ./src --msapp ./out/MegsWorkDashboard.msapp
-
-# 3. Import MegsWorkDashboard.msapp into Power Apps Studio
-#    (make.powerapps.com  ->  Apps  ->  Import canvas app)
-#    Then add/authorize each connector and Save & Publish.
-#    Full walkthrough: docs/04-build-and-import.md
+pac canvas pack --sources ./src --msapp ./out/MegsWorkDashboard.msapp --layout Experimental --overwrite
+# or just: ./scripts/pack.sh   (pack.ps1 on Windows)
 ```
 
 You do **not** put any passwords or tokens in this repo. Connectors are

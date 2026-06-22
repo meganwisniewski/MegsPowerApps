@@ -1,0 +1,64 @@
+EmailScreen As screen:
+    Fill: =RGBA(245, 246, 250, 1)
+
+    EmailScreenHeader As label:
+        Align: =Align.Center
+        Color: =RGBA(255, 255, 255, 1)
+        Fill: =RGBA(0, 18, 107, 1)
+        Height: =72
+        Size: =22
+        Text: ="Recent Mail (Outlook)"
+        Width: =Parent.Width
+        ZIndex: =1
+
+    EmailScreenBack As button:
+        OnSelect: =Navigate(HomeScreen)
+        Text: ="< Home"
+        Width: =110
+        X: =16
+        Y: =88
+        ZIndex: =2
+
+    "Gal2 As gallery.'BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0'":
+        DelayItemLoading: =true
+        Height: =520
+        Items: =colEmail
+        Layout: =Layout.Vertical
+        LoadingSpinner: =LoadingSpinner.Data
+        TemplatePadding: =0
+        TemplateSize: =72
+        Width: =Parent.Width - 48
+        X: =24
+        Y: =150
+        ZIndex: =10
+
+        Gal2Title As label:
+            FontWeight: =FontWeight.Semibold
+            Height: =24
+            OnSelect: =Select(Parent)
+            Size: =14
+            Text: =ThisItem.Title
+            Width: =Parent.TemplateWidth - 60
+            X: =16
+            Y: =12
+            ZIndex: =1
+
+        Gal2Sub As label:
+            Color: =RGBA(90, 100, 125, 1)
+            Height: =20
+            OnSelect: =Select(Parent)
+            Size: =11
+            Text: =ThisItem.Subtitle
+            Width: =Parent.TemplateWidth - 60
+            X: =16
+            Y: =38
+            ZIndex: =2
+
+        Gal2Sep As rectangle:
+            Fill: =RGBA(220, 224, 235, 1)
+            Height: =1
+            OnSelect: =Select(Parent)
+            Width: =Parent.TemplateWidth
+            Y: =Parent.TemplateHeight - 1
+            ZIndex: =3
+

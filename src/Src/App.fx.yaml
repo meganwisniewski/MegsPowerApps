@@ -1,0 +1,19 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |
+        =// Initialize empty collections (schema for the galleries).
+        // After importing and adding your connectors (Data > Add data),
+        // replace these with the live formulas from the Quick Start guide.
+        ClearCollect(colSharePoint, {Title:"(connect SharePoint)", Subtitle:"", Meta:""}); Clear(colSharePoint);
+        ClearCollect(colEmail, {Title:"(connect Outlook)", Subtitle:"", Meta:""}); Clear(colEmail);
+        ClearCollect(colFiles, {Title:"(connect OneDrive)", Subtitle:"", Meta:""}); Clear(colFiles);
+        ClearCollect(colJira, {Title:"(connect Jira)", Subtitle:"", Meta:""}); Clear(colJira);
+        ClearCollect(colTeams, {Title:"(connect Teams)", Subtitle:"", Meta:""}); Clear(colTeams);
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

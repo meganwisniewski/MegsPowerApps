@@ -1,0 +1,123 @@
+HomeScreen As screen:
+    Fill: =RGBA(245, 246, 250, 1)
+
+    HomeHeader As label:
+        Align: =Align.Center
+        Color: =RGBA(255, 255, 255, 1)
+        Fill: =RGBA(0, 18, 107, 1)
+        Height: =72
+        Size: =22
+        Text: ="Meg's Work Dashboard"
+        Width: =Parent.Width
+        ZIndex: =1
+
+    TileSP As label:
+        Align: =Align.Center
+        Color: =RGBA(0, 18, 107, 1)
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =80
+        Size: =16
+        Text: |-
+            ="SharePoint: " & CountRows(colSharePoint)
+        Width: =200
+        X: =24
+        Y: =100
+        ZIndex: =5
+
+    TileMail As label:
+        Align: =Align.Center
+        Color: =RGBA(0, 18, 107, 1)
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =80
+        Size: =16
+        Text: |-
+            ="Email: " & CountRows(colEmail)
+        Width: =200
+        X: =240
+        Y: =100
+        ZIndex: =5
+
+    TileFiles As label:
+        Align: =Align.Center
+        Color: =RGBA(0, 18, 107, 1)
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =80
+        Size: =16
+        Text: |-
+            ="Files: " & CountRows(colFiles)
+        Width: =200
+        X: =456
+        Y: =100
+        ZIndex: =5
+
+    TileJira As label:
+        Align: =Align.Center
+        Color: =RGBA(0, 18, 107, 1)
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =80
+        Size: =16
+        Text: |-
+            ="Jira: " & CountRows(colJira)
+        Width: =200
+        X: =672
+        Y: =100
+        ZIndex: =5
+
+    TileTeams As label:
+        Align: =Align.Center
+        Color: =RGBA(0, 18, 107, 1)
+        Fill: =RGBA(255, 255, 255, 1)
+        Height: =80
+        Size: =16
+        Text: |-
+            ="Teams: " & CountRows(colTeams)
+        Width: =200
+        X: =888
+        Y: =100
+        ZIndex: =5
+
+    NavSP As button:
+        Height: =48
+        OnSelect: =Navigate(SharePointScreen)
+        Text: ="SharePoint"
+        Width: =180
+        X: =24
+        Y: =210
+        ZIndex: =6
+
+    NavMail As button:
+        Height: =48
+        OnSelect: =Navigate(EmailScreen)
+        Text: ="Email"
+        Width: =180
+        X: =220
+        Y: =210
+        ZIndex: =6
+
+    NavFiles As button:
+        Height: =48
+        OnSelect: =Navigate(FilesScreen)
+        Text: ="Files"
+        Width: =180
+        X: =416
+        Y: =210
+        ZIndex: =6
+
+    NavJira As button:
+        Height: =48
+        OnSelect: =Navigate(JiraScreen)
+        Text: ="Jira"
+        Width: =180
+        X: =612
+        Y: =210
+        ZIndex: =6
+
+    NavTeams As button:
+        Height: =48
+        OnSelect: =Navigate(TeamsScreen)
+        Text: ="Teams"
+        Width: =180
+        X: =808
+        Y: =210
+        ZIndex: =6
+
