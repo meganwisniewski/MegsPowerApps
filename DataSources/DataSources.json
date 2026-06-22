@@ -1,0 +1,35 @@
+{
+  "_comment": "Logical data sources the app references. The actual connection bindings (site URLs, list IDs) are selected interactively in Power Apps Studio after import — they are NOT stored here. `pac canvas pack/unpack` manages the canonical descriptors per your pac version; this file documents intent.",
+  "DataSources": [
+    {
+      "Name": "Work Items",
+      "Type": "SharePoint",
+      "Tier": "Standard",
+      "Notes": "Expected columns documented in docs/02-sharepoint-setup.md"
+    },
+    {
+      "Name": "Office365Outlook",
+      "Type": "ServiceProvider",
+      "Tier": "Standard",
+      "Notes": "GetEmailsV3 used in App.OnStart / EmailScreen"
+    },
+    {
+      "Name": "OneDriveForBusiness",
+      "Type": "ServiceProvider",
+      "Tier": "Standard",
+      "Notes": "ListRootFolderV2 used in App.OnStart / FilesScreen"
+    },
+    {
+      "Name": "Jira",
+      "Type": "ServiceProvider",
+      "Tier": "Premium",
+      "Notes": "Optional. Requires Power Apps Premium + DLP allowance. Guarded by varEnableJira."
+    },
+    {
+      "Name": "MicrosoftTeams",
+      "Type": "ServiceProvider",
+      "Tier": "Standard",
+      "Notes": "Channel data only; private chats not supported by standard connector."
+    }
+  ]
+}

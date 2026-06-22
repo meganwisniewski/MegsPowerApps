@@ -1,0 +1,117 @@
+Screens:
+    HomeScreen:
+        Properties:
+            Fill: =RGBA(245, 246, 250, 1)
+            LoadingSpinner: =LoadingSpinner.Controls
+        Children:
+            - HeaderLabel:
+                Control: Label@2.5.1
+                Properties:
+                    Text: ="Meg's Work Dashboard"
+                    X: =0
+                    Y: =0
+                    Width: =Parent.Width
+                    Height: =72
+                    Fill: =RGBA(0, 18, 107, 1)
+                    Color: =RGBA(255, 255, 255, 1)
+                    Size: =24
+                    FontWeight: =FontWeight.Semibold
+                    Align: =Align.Center
+            - RefreshAllButton:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="↻ Refresh all"
+                    X: =Parent.Width - 150
+                    Y: =16
+                    Width: =130
+                    # In newer authoring: Reload(); otherwise re-run OnStart logic
+                    OnSelect: |
+                        =Reload()
+            # --- Status tiles row ---
+            - TileInProgress:
+                Control: Label@2.5.1
+                Properties:
+                    Text: |
+                        ="In Progress: " & CountRows(Filter(colSharePoint, Status.Value = "In Progress"))
+                    X: =24
+                    Y: =96
+                    Width: =220
+                    Height: =80
+                    Fill: =RGBA(255, 255, 255, 1)
+            - TileBlocked:
+                Control: Label@2.5.1
+                Properties:
+                    Text: |
+                        ="Blocked: " & CountRows(Filter(colSharePoint, Status.Value = "Blocked"))
+                    X: =260
+                    Y: =96
+                    Width: =220
+                    Height: =80
+                    Fill: =RGBA(255, 255, 255, 1)
+            - TileUnreadMail:
+                Control: Label@2.5.1
+                Properties:
+                    Text: ="Unread mail: " & CountRows(Filter(colEmail, IsRead = false))
+                    X: =496
+                    Y: =96
+                    Width: =220
+                    Height: =80
+                    Fill: =RGBA(255, 255, 255, 1)
+            - TileJira:
+                Control: Label@2.5.1
+                Properties:
+                    Text: |
+                        ="My Jira: " & If(varEnableJira && !varJiraError, CountRows(colJira), 0)
+                    Visible: =varEnableJira
+                    X: =732
+                    Y: =96
+                    Width: =220
+                    Height: =80
+                    Fill: =RGBA(255, 255, 255, 1)
+            # --- Recent SharePoint items ---
+            - RecentGallery:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                    Items: |
+                        =FirstN(SortByColumns(colSharePoint, "DueDate", SortOrder.Ascending), 5)
+                    X: =24
+                    Y: =200
+                    Width: =Parent.Width - 48
+                    Height: =Parent.Height - 220
+                Children:
+                    - RecentTitle:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.Title
+                    - RecentStatus:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.Status.Value
+            # --- Navigation buttons ---
+            - NavSharePoint:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="SharePoint"
+                    OnSelect: =Navigate(SharePointScreen, ScreenTransition.Cover)
+            - NavEmail:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="Email"
+                    OnSelect: =Navigate(EmailScreen, ScreenTransition.Cover)
+            - NavFiles:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="Files"
+                    OnSelect: =Navigate(FilesScreen, ScreenTransition.Cover)
+            - NavJira:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="Jira"
+                    Visible: =varEnableJira
+                    OnSelect: =Navigate(JiraScreen, ScreenTransition.Cover)
+            - NavTeams:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="Teams"
+                    OnSelect: =Navigate(TeamsScreen, ScreenTransition.Cover)

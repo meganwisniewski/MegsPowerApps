@@ -1,0 +1,15 @@
+# Built artifacts — regenerate with scripts/pack.*
+out/
+*.msapp
+*.zip
+
+# pac / Power Platform local state
+.pac/
+bin/
+obj/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

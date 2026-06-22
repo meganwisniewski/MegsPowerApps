@@ -1,0 +1,54 @@
+Screens:
+    SharePointScreen:
+        Properties:
+            Fill: =RGBA(245, 246, 250, 1)
+        Children:
+            - SPBack:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="← Home"
+                    OnSelect: =Navigate(HomeScreen, ScreenTransition.UnCover)
+            - SPTitle:
+                Control: Label@2.5.1
+                Properties:
+                    Text: ="Work Items (SharePoint)"
+                    Size: =20
+                    FontWeight: =FontWeight.Semibold
+            - SPSearch:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                    HintText: ="Search title…"
+            - SPRefresh:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="↻ Refresh"
+                    OnSelect: |
+                        =ClearCollect(colSharePoint, Filter('Work Items', Status.Value <> "Done"))
+            - SPGallery:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                    Items: |
+                        =SortByColumns(
+                            Filter(
+                                colSharePoint,
+                                IsBlank(SPSearch.Text) || StartsWith(Title, SPSearch.Text)
+                            ),
+                            "DueDate",
+                            SortOrder.Ascending
+                        )
+                Children:
+                    - SPItemTitle:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.Title
+                    - SPItemStatus:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.Status.Value
+                    - SPItemDue:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =Text(ThisItem.DueDate, DateTimeFormat.ShortDate)
+                            Color: |
+                                =If(ThisItem.DueDate < Today() + 2, Color.Red, Color.Black)

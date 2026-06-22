@@ -1,0 +1,48 @@
+App:
+    Properties:
+        BackEnabled: =true
+        # Loads every source into a collection once, on launch.
+        # Full annotated version lives in docs/05-powerfx-reference.md
+        OnStart: |
+            =Set(varEnableJira, true);
+            Set(varEnableTeams, true);
+            ClearCollect(
+                colSharePoint,
+                Filter('Work Items', Status.Value <> "Done")
+            );
+            ClearCollect(
+                colEmail,
+                Office365Outlook.GetEmailsV3(
+                    { folderPath: "Inbox", fetchOnlyUnread: false, top: 25, importance: "Any" }
+                ).value
+            );
+            ClearCollect(
+                colFiles,
+                FirstN(
+                    SortByColumns(
+                        OneDriveForBusiness.ListRootFolderV2().value,
+                        "LastModifiedDateTime",
+                        SortOrder.Descending
+                    ),
+                    25
+                )
+            );
+            If(varEnableJira,
+                IfError(
+                    ClearCollect(
+                        colJira,
+                        Jira.GetIssues(
+                            { jql: "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC" }
+                        ).issues
+                    ),
+                    Set(varJiraError, true)
+                )
+            );
+            If(varEnableTeams,
+                IfError(
+                    ClearCollect(colTeams, MicrosoftTeams.GetAllTeams().value),
+                    Set(varTeamsError, true)
+                )
+            )
+        StartScreen: =HomeScreen
+        Theme: =PowerAppsTheme

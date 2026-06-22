@@ -1,0 +1,46 @@
+Screens:
+    TeamsScreen:
+        Properties:
+            Fill: =RGBA(245, 246, 250, 1)
+        Children:
+            - TeamsBack:
+                Control: Classic/Button@2.2.0
+                Properties:
+                    Text: ="← Home"
+                    OnSelect: =Navigate(HomeScreen, ScreenTransition.UnCover)
+            - TeamsTitle:
+                Control: Label@2.5.1
+                Properties:
+                    Text: ="Teams & Channels"
+                    Size: =20
+                    FontWeight: =FontWeight.Semibold
+            - TeamsNote:
+                Control: Label@2.5.1
+                Properties:
+                    Text: |
+                        ="Note: private 1:1 / group chats are not available via the standard connector (Microsoft restriction). Channel activity is shown here. See docs/03-connectors.md."
+                    Size: =10
+                    Color: =RGBA(120, 120, 120, 1)
+            - TeamsGallery:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                    Items: =colTeams
+                    # Selecting a team loads its channels into colChannels
+                    OnSelect: |
+                        =ClearCollect(colChannels, MicrosoftTeams.GetChannelsForGroup(ThisItem.id).value)
+                Children:
+                    - TeamName:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.displayName
+            - ChannelsGallery:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                    Items: =colChannels
+                Children:
+                    - ChannelName:
+                        Control: Label@2.5.1
+                        Properties:
+                            Text: =ThisItem.displayName
